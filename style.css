@@ -82,3 +82,30 @@ body {
     }
 
 @view-transition { navigation: auto; }
+
+/* Mobile-friendly improvements */
+@media (max-width: 600px) {
+
+  #app-wrapper {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  #search-input {
+    font-size: 1rem !important;
+  }
+
+  #filter-title {
+    font-size: 1.1rem !important;
+  }
+
+  #emotion-filters {
+    gap: 0.5rem;
+  }
+
+  .emotion-chip {
+    padding: 0.5rem 0.25rem;
+    font-size: 0.75rem !important;
+  }
+
+}

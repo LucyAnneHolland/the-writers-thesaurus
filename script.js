@@ -3,32 +3,68 @@
     let currentWord = '';
     let selectedEmotion = '';
 
-    // Search functionality
-    function performSearch(addToHistory = true) {
-      const searchInput = document.getElementById('search-input');
-      const word = searchInput.value.trim().toLowerCase();
-      
-      if (!word) return;
+// Recently searched words
+function saveRecentSearch(word) {
+    let recentSearches = JSON.parse(localStorage.getItem('recentSearches') || '[]');
 
-      currentWord = word;
-      const inDatabase = writerDatabase.hasOwnProperty(word);
-      
-      // Log search event
-      displayResults(word, selectedEmotion);
-      document.getElementById('autocomplete-suggestions').style.display = 'none';
-      
-      // Add to browser history
-      if (addToHistory) {
+    recentSearches = recentSearches.filter(item => item !== word);
+    recentSearches.unshift(word);
+    recentSearches = recentSearches.slice(0, 5);
+
+    localStorage.setItem('recentSearches', JSON.stringify(recentSearches));
+    displayRecentSearches();
+}
+
+// Search functionality
+function performSearch(addToHistory = true) {
+    const searchInput = document.getElementById('search-input');
+    const word = searchInput.value.trim().toLowerCase();
+
+    if (!word) return;
+
+    currentWord = word;
+    const inDatabase = writerDatabase.hasOwnProperty(word);
+
+
+    // Send search data to Google Sheets
+    fetch('https://script.google.com/macros/s/AKfycbxx7baRnPYZU5MCmVE_7PpG95pUNAgD6dprAD2gDMnOrh6MuGeoVkO-tdUZS6u9ETrU/exec', {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+            'Content-Type': 'text/plain'
+        },
+        body: JSON.stringify({
+            type: 'search',
+            word: word,
+            inDatabase: inDatabase
+        })
+    }).catch(error => {
+        console.error('Search tracking error:', error);
+    });
+
+
+    // Log search event
+    displayResults(word, selectedEmotion);
+    document.getElementById('autocomplete-suggestions').style.display = 'none';
+
+    // Add to browser history
+    if (addToHistory) {
         const url = new URLSearchParams(window.location.search);
         url.set('word', word);
+
         if (selectedEmotion) {
-          url.set('emotion', selectedEmotion);
+            url.set('emotion', selectedEmotion);
         } else {
-          url.delete('emotion');
+            url.delete('emotion');
         }
-        window.history.pushState({ word: word, emotion: selectedEmotion }, '', '?' + url.toString());
-      }
+
+        window.history.pushState(
+            { word: word, emotion: selectedEmotion },
+            '',
+            '?' + url.toString()
+        );
     }
+}
 
     // Display search results
     function displayResults(word, emotion) {
@@ -65,7 +101,7 @@
           const emoIcon = getEmotionIcon(emo);
           html += `
             <div>
-              <h3 style="font-size: 1.5rem; font-weight: bold; color: #726FCE; font-family: Georgia, serif; margin-bottom: 1rem;">
+              <h3 style="font-size: 1.15rem; font-weight: bold; color: #726FCE; font-family: Georgia, serif; margin-bottom: 1rem;">
                 ${emoIcon} ${emo.charAt(0).toUpperCase() + emo.slice(1)}
               </h3>
               <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2.5rem;">
@@ -305,3 +341,19 @@
         performSearch(false); // Don't add to history on initial load
       }
     });
+
+// Track book advertisement clicks
+document.getElementById('book-ad-link')?.addEventListener('click', function() {
+    fetch('https://script.google.com/macros/s/AKfycbxx7baRnPYZU5MCmVE_7PpG95pUNAgD6dprAD2gDMnOrh6MuGeoVkO-tdUZS6u9ETrU/exec', {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+            'Content-Type': 'text/plain'
+        },
+        body: JSON.stringify({
+            type: 'ad_click'
+        })
+    }).catch(error => {
+        console.error('Ad tracking error:', error);
+    });
+});
