@@ -25,11 +25,24 @@
    </header><!-- Main Content -->
    <main class="mx-auto px-4 py-8 w-full">
 
-    <!-- Emotion Filters -->
-    <div class="mb-10">
-     <h2 id="filter-title" class="text-center mb-4 font-semibold" style="color: #1a202c; font-size: 1.25rem; font-family: Georgia, serif;">Filter by Emotion</h2>
-     <div id="emotion-filters" class="max-w-6xl mx-auto grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 sm:gap-3"><button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="neutral" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😐 Neutral</button> <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="happy" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😊 Happy</button> <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="excited" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">🤩 Excited</button> <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="hopeful" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">🌟 Hopeful</button> <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="romantic" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">💕 Romantic</button> <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="amused" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😄 Amused</button> <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="surprised" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😲 Surprised</button> <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="tired" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😴 Tired</button> <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="nervous" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😰 Nervous</button> <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="sad" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😢 Sad</button> <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="lonely" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😔 Lonely</button> <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="disappointed" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😞 Disappointed</button> <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="guilty" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😣 Guilty</button> <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="frustrated" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😤 Frustrated</button> <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="embarrassed" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😳 Embarrassed</button> <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="angry" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😠 Angry</button> <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="afraid" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😨 Afraid</button> <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="worried" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😟 Worried</button>
-     </div>
+    
+<!-- Emotion Filters -->
+<div class="mb-10">
+  <h2 id="filter-title" class="text-center mb-4 font-semibold" style="color: #1a202c; font-size: 1.25rem; font-family: Georgia, serif;">Filter by Emotion</h2>
+  <div id="emotion-filters" class="max-w-6xl mx-auto grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 sm:gap-3">
+    <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="neutral" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😐 Neutral</button>
+    <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="happy" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😊 Happy</button>
+    <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="excited" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">🤩 Excited</button>
+    <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="romantic" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">💕 Romantic</button>
+    <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="amused" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😄 Amused</button>
+    <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="surprised" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😲 Surprised</button>
+    <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="tired" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😴 Tired</button>
+    <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="nervous" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😰 Nervous</button>
+    <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="sad" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😢 Sad</button>
+    <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="frustrated" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😤 Frustrated</button>
+    <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="angry" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😠 Angry</button>
+    <button class="emotion-chip px-2 sm:px-3 py-2 rounded-full font-medium transition-all" data-emotion="afraid" style="background: #ffffff; color: #1a202c; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem;">😨 Afraid</button>
+  </div>
     </div><!-- Results Container -->
     <div id="results-container" class="max-w-6xl mx-auto"></div><!-- Instructional Text -->
     <div class="max-w-6xl mx-auto text-center py-8">
@@ -40,14 +53,15 @@
     </div>
    </main>
 
-   <!-- Book Advertisement -->
-<div id="ad-bottom" class="w-full px-6 pb-2">
+   
+<!-- Book Feature -->
+<div id="book-feature-section" class="w-full px-6 pb-2">
   <div class="max-w-6xl mx-auto" style="text-align: center; padding: 1rem; border-radius: 0.5rem;">
     <a href="https://www.amazon.ca/dp/B08L45LYWP"
        target="_blank"
        rel="noopener noreferrer"
        class="ad-link"
-       id="book-ad-link"
+       id="book-feature-link"
        style="display: inline-block;">
       <img
         src="./book-ad.png"
@@ -56,15 +70,30 @@
     </a>
   </div>
 </div>
-   <footer id="footer" class="w-full py-8 px-6" style="border-top: 1px solid rgba(0,0,0,0.1); background: #f9f9fa;">
-    <div class="max-w-4xl mx-auto text-center">
-     <div style="margin-bottom: 1rem;"><span style="font-size: 2rem;">☕</span>
-     </div>
-     <h3 id="footer-title" style="font-size: 1.25rem; font-weight: bold; margin-bottom: 0.75rem; color: #1a202c; font-family: Georgia, serif;">Enjoying The Writer's Thesaurus?</h3>
-     <p id="footer-message" style="font-size: 1rem; margin-bottom: 1.5rem; opacity: 0.8; max-width: 600px; margin-left: auto; margin-right: auto; color: #1a202c; font-family: Georgia, serif;">Support this free tool with a small donation. Every contribution helps keep it running! 🙏</p><a href="https://www.paypal.com/ncp/payment/947WPUJLZAHJU" target="_blank" rel="noopener noreferrer" id="footer-donate-btn" style="display: inline-block; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: bold; text-decoration: none; color: white; transition: all 0.2s; background: #726FCE; font-family: Georgia, serif; font-size: 1rem;"> ☕ Donate via PayPal </a>
+
+<!-- Footer -->
+<footer id="footer" class="w-full py-8 px-6" style="border-top: 1px solid rgba(0,0,0,0.1); background: #f9f9fa;">
+  <div class="max-w-4xl mx-auto text-center">
+    <div style="margin-bottom: 1rem;">
+      <span style="font-size: 2rem;">☕</span>
     </div>
-   </footer>
+    <h3 id="footer-title" style="font-size: 1.25rem; font-weight: bold; margin-bottom: 0.75rem; color: #1a202c; font-family: Georgia, serif;">
+      Enjoying The Writer's Thesaurus?
+    </h3>
+    <p id="footer-message" style="font-size: 1rem; margin-bottom: 1.5rem; opacity: 0.8; max-width: 600px; margin-left: auto; margin-right: auto; color: #1a202c; font-family: Georgia, serif;">
+      Support this free tool with a small donation. Every contribution helps keep it running! 🙏
+    </p>
+    <a href="https://www.paypal.com/ncp/payment/947WPUJLZAHJU"
+       target="_blank"
+       rel="noopener noreferrer"
+       id="footer-donate-btn"
+       style="display: inline-block; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: bold; text-decoration: none; color: white; transition: all 0.2s; background: #726FCE; font-family: Georgia, serif; font-size: 1rem;">
+      ☕ Donate via PayPal
+    </a>
   </div>
+</footer>
+</div>
+
   
    <script src="words.js"></script>
    <script src="script.js"></script>

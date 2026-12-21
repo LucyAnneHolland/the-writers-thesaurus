@@ -345,7 +345,7 @@ function performSearch(addToHistory = true) {
     });
 
 // Track book advertisement clicks
-document.getElementById('book-ad-link')?.addEventListener('click', function() {
+document.getElementById('book-feature-link')?.addEventListener('click', function() {
     fetch('https://script.google.com/macros/s/AKfycbxx7baRnPYZU5MCmVE_7PpG95pUNAgD6dprAD2gDMnOrh6MuGeoVkO-tdUZS6u9ETrU/exec', {
         method: 'POST',
         mode: 'no-cors',
