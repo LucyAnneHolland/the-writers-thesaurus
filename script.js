@@ -22,6 +22,8 @@ function performSearch(addToHistory = true) {
 
     if (!word) return;
 
+    searchInput.blur();
+
     currentWord = word;
     const inDatabase = writerDatabase.hasOwnProperty(word);
 
