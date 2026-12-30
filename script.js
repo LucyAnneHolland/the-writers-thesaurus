@@ -3,7 +3,35 @@
     let currentWord = '';
     let selectedEmotion = '';
 
-// Recently searched words
+// Track monthly unique visitors
+(function trackUniqueVisitor() {
+    const visitorKey = 'writersThesaurusVisitorId';
+
+    // Get existing visitor ID or generate a new one
+    let visitorId = localStorage.getItem(visitorKey);
+
+    if (!visitorId) {
+        visitorId = crypto.randomUUID();
+        localStorage.setItem(visitorKey, visitorId);
+    }
+
+    // Send visitor information to Google Sheets
+    fetch('https://script.google.com/macros/s/AKfycbxx7baRnPYZU5MCmVE_7PpG95pUNAgD6dprAD2gDMnOrh6MuGeoVkO-tdUZS6u9ETrU/exec', {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+            'Content-Type': 'text/plain'
+        },
+        body: JSON.stringify({
+            type: 'visitor',
+            visitorId: visitorId
+        })
+    }).catch(error => {
+        console.error('Visitor tracking error:', error);
+    });
+})();
+
+    // Recently searched words
 function saveRecentSearch(word) {
     let recentSearches = JSON.parse(localStorage.getItem('recentSearches') || '[]');
 
